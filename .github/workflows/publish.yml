@@ -8,7 +8,9 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (Ubuntu 26.04) has no Python 3.8 build in setup-python,
+    # so 3.8 runs on ubuntu-24.04, the newest Ubuntu image that provides it.
+    runs-on: ${{ matrix.python-version == '3.8' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         python-version: ["3.8", "3.12", "3.13"]
